@@ -18,6 +18,16 @@ Both variants are **modular**. The difference is whether the modules run in one 
 | H2 | Performance | Under the same steady load, the p95 latency of the checkout is at least 30 % higher with microservices. |
 | H3 | Operations & cost | At the same load, microservices cause at least 2× the infrastructure cost and require at least 3× the IaC code. |
 | H4 | Resilience | If the payment domain crashes, product pages remain ≥ 99 % available with microservices and < 95 % with the modular monolith. |
+| H5 | Security overhead | Zero-trust authentication (every service validates the JWT itself) increases the checkout p95 latency by at least 10 % with microservices compared to no authentication. With the modular monolith, the increase is at most 5 %, because the token is validated only once. |
+
+## Authentication Modes
+
+| Mode | Description |
+|------|-------------|
+| `none` | No authentication (baseline) |
+| `zero-trust` | Every deployable validates the JWT itself. In the modular monolith this means one validation per request; with microservices, one per service in the call chain. |
+
+JWTs are validated against a static public key from configuration – no identity provider and no key download at startup. Pre-generated tokens are used by the load generator. The mode is switchable via `AUTH_MODE`.
 
 ## Predefined Change Requests
 
@@ -34,4 +44,4 @@ The main argument for microservices is organisational: independent teams that de
 ## Related
 
 - System under test: [`shop-reference-app`](../shop-reference-app)
-- Cold start behaviour of both topologies: Study 01 – Java Native Compilation on Serverless Containers (Phase 2)
+- Cold start behaviour of both topologies: Study 01 – Java Native Compilation on Serverless Containers (Phase 2)both topologies: Study 01 – Java Native Compilation on Serverless Containers (Phase 2)
